@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Village Status</title>
+<meta name="description" content="News, events, notices and help for your village.">
+<meta property="og:title" content="Village Status">
+<meta property="og:description" content="News, events, notices and help for your village.">
+<style>
+  :root { --g:#2e6b34; --bg:#f6faf4; --card:#ffffff; --ink:#1b2a1c; --mut:#5b6b5c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10170f; --card:#1a2419; --ink:#e8f2e6; --mut:#9db09c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 520px; margin: 0 auto; padding: 16px; }
+  header { text-align:center; padding: 24px 0 8px; }
+  header h1 { margin: 8px 0 0; font-size: 26px; color: var(--g); }
+  header p { margin: 4px 0 0; color: var(--mut); }
+  .card { background: var(--card); border-radius: 14px; padding: 18px; margin-top: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .label { font-size: 12px; color: var(--mut); margin-bottom: 8px; }
+  #msg { white-space: pre-wrap; word-wrap: break-word; font-size: 17px; line-height: 1.5; margin: 0; }
+  .btn { display:block; text-align:center; padding: 14px; border-radius: 12px; background: var(--g); color:#fff; font-weight:600; text-decoration:none; margin-top: 12px; }
+  .note { color: var(--mut); font-size: 14px; text-align:center; margin-top: 10px; }
+  footer { text-align:center; color: var(--mut); font-size: 12px; margin: 28px 0 16px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div style="font-size:44px">🏡</div>
+    <h1>Village Status</h1>
+    <p>Your village, in your pocket</p>
+  </header>
+
+  <section class="card" id="shared" hidden>
+    <div class="label">Someone shared this with you from Village Status</div>
+    <p id="msg"></p>
+  </section>
+
+  <section class="card">
+    <strong>What is Village Status?</strong>
+    <p style="margin:8px 0 0;color:var(--mut);line-height:1.5">
+      A free app for villages in India: news, events, notices, power and water alerts,
+      emergency numbers, blood donors, a village market and games.
+    </p>
+    <p class="note" id="getapp">The app is coming soon on Google Play. Ask the person who shared this to show you the app.</p>
+    <a class="btn" id="applink" href="#" hidden>Get the app</a>
+  </section>
+
+  <footer>
+    The shared text was written by an app user. Village Status does not check it.<br>
+    Contact: saikumarpoojaripoojari@gmail.com
+  </footer>
+</main>
+<script>
+  // When the app is on Google Play, put its link here (a full https://play.google.com/... address).
+  var APP_LINK = "";
+
+  (function () {
+    try {
+      var t = new URLSearchParams(location.search).get("t");
+      if (t) {
+        t = t.slice(0, 600);
+        document.getElementById("msg").textContent = t;   // text only, never HTML
+        document.getElementById("shared").hidden = false;
+      }
+    } catch (e) {}
+    if (APP_LINK && /^https:\/\/play\.google\.com\//.test(APP_LINK)) {
+      var a = document.getElementById("applink");
+      a.href = APP_LINK;
+      a.hidden = false;
+      document.getElementById("getapp").hidden = true;
+    }
+  })();
+</script>
+</body>
+</html>
